@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@import "@fontsource-variable/nunito";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.9rem;
+  --background: #fbfaf6;
+  --foreground: #17181c;
+  --card: #ffffff;
+  --card-foreground: #17181c;
+  --primary: #1d4ed8;
+  --primary-foreground: #ffffff;
+  --secondary: #eef1f8;
+  --secondary-foreground: #17181c;
+  --muted: #f0efea;
+  --muted-foreground: #62656f;
+  --accent: #eef1f8;
+  --accent-foreground: #17181c;
+  --destructive: #dc2626;
+  --border: #e4e2db;
+  --input: #d9d7cf;
+  --ring: #1d4ed8;
+  --der: #1d4ed8;
+  --die: #d6293e;
+  --das: #15803d;
+  --gold: #f5a300;
+  --flame: #f2600c;
+  --good: #16a34a;
+  --good-soft: #dcfce7;
+  --bad: #dc2626;
+  --bad-soft: #fee2e2;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #121318;
+    --foreground: #eeede8;
+    --card: #1a1c22;
+    --card-foreground: #eeede8;
+    --primary: #5b8cff;
+    --primary-foreground: #0b1020;
+    --secondary: #23262e;
+    --secondary-foreground: #eeede8;
+    --muted: #20232a;
+    --muted-foreground: #a2a5ae;
+    --accent: #23262e;
+    --accent-foreground: #eeede8;
+    --border: #2b2e36;
+    --input: #383b45;
+    --ring: #5b8cff;
+    --der: #7aa2ff;
+    --die: #ff7b8a;
+    --das: #4ade80;
+    --gold: #ffc23d;
+    --flame: #ff8a3d;
+    --good: #4ade80;
+    --good-soft: #12301f;
+    --bad: #f87171;
+    --bad-soft: #3a1618;
+  }
+}
+
+@theme inline {
+  --font-sans: "Nunito Variable", ui-rounded, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-der: var(--der);
+  --color-die: var(--die);
+  --color-das: var(--das);
+  --color-gold: var(--gold);
+  --color-flame: var(--flame);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --ease-out: var(--ease-out);
+  --ease-in-out: var(--ease-in-out);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { -webkit-tap-highlight-color: transparent; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "tnum" 0;
+    overscroll-behavior-y: none;
+  }
+  button { cursor: pointer; }
+  button, [role="button"] { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+}
+
+/* Pressable: instant feedback on press (Emil: scale 0.97, 160ms ease-out) */
+.press { transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease; }
+.press:active { transform: scale(0.97); }
+
+/* Chunky 3D game buttons */
+.chunky { box-shadow: 0 4px 0 0 color-mix(in oklab, currentColor 22%, transparent); }
+.chunky:active { box-shadow: 0 1px 0 0 color-mix(in oklab, currentColor 22%, transparent); transform: translateY(3px); }
+
+.ipa { font-family: "Segoe UI", "Lucida Grande", "Helvetica Neue", "DejaVu Sans", Arial, sans-serif; font-weight: 400; }
+
+.pt-safe { padding-top: max(env(safe-area-inset-top), 0px); }
+.pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 12px); }
+
+@keyframes pop-in { from { opacity: 0; transform: scale(0.94) translateY(6px); } }
+.pop-in { animation: pop-in 260ms var(--ease-out) both; }
+@keyframes shake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+.shake { animation: shake 320ms ease-in-out; }
+@keyframes bump { 40% { transform: scale(1.18); } }
+.bump { animation: bump 260ms var(--ease-out); }
+
+@media (hover: hover) and (pointer: fine) {
+  .lift:hover { transform: translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop-in, .shake, .bump { animation: fade-only 200ms ease both; }
+  @keyframes fade-only { from { opacity: 0; } }
+  .press:active, .chunky:active { transform: none; }
+}
