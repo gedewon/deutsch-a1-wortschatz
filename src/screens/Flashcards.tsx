@@ -57,7 +57,7 @@ export default function Flashcards({ words }: { words: Word[] }) {
         <span>Card {i + 1} of {deck.length}</span>
         <span className="flex gap-3"><span className="text-das">✓ {score.got}</span><span className="text-die">↺ {score.again}</span></span>
       </div>
-      <div className="relative h-[360px] select-none">
+      <div className="relative h-[clamp(300px,48dvh,420px)] select-none">
         <AnimatePresence custom={dir} initial={false}>
           <SwipeCard key={w.id + i} w={w} flip={flip} onFlip={() => setFlip((f) => !f)} onAnswer={answer} dir={dir} />
         </AnimatePresence>

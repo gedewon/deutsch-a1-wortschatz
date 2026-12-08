@@ -24,7 +24,7 @@ function tone(freqs: number[], dur = 0.09, type: OscillatorType = 'sine', gap = 
 }
 
 export const sfx = {
-  correct: () => tone([660, 880], 0.12, 'triangle'),
+  correct: () => { tone([660, 880], 0.12, 'triangle'); navigator.vibrate?.(12) },
   wrong: () => { tone([220, 175], 0.16, 'sawtooth', 0.09, 0.06); navigator.vibrate?.(60) },
   combo: () => tone([660, 880, 1175], 0.1, 'triangle', 0.06),
   win: () => tone([523, 659, 784, 1047], 0.16, 'triangle', 0.1),

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Download, Flame, RotateCcw, Search, Shuffle, Sparkles, Target, Trophy, X, Zap } from 'lucide-react'
+import { BookOpen, Download, Flame, RotateCcw, Search, Shuffle, Sparkles, Target, Trophy, X, Zap } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -28,14 +28,14 @@ export default function Home() {
   }, [q])
 
   return (
-    <div className="mx-auto max-w-5xl px-4 pb-16 pt-safe sm:px-6">
+    <div className="mx-auto max-w-5xl px-4 pb-32 pt-safe sm:px-6 sm:pb-16">
       {/* top bar */}
       <header className="flex items-center justify-between gap-3 py-4">
         <div className="flex items-center gap-2.5">
           <span className="grid size-10 place-items-center rounded-xl bg-primary text-lg font-black text-primary-foreground">A1</span>
           <div className="leading-tight">
             <div className="text-lg font-black tracking-tight">Wortschatz</div>
-            <div className="text-xs font-semibold text-muted-foreground">Goethe A1 · Start Deutsch 1</div>
+            <div className="text-xs font-semibold text-muted-foreground">Goethe A1 Wortliste</div>
           </div>
         </div>
         <div className="flex items-center gap-2 text-sm font-extrabold">
@@ -49,16 +49,16 @@ export default function Home() {
       </header>
 
       {/* today */}
-      <Card className="gap-5 overflow-hidden border-0 bg-primary p-5 text-primary-foreground sm:p-6">
-        <div className="flex flex-wrap items-center gap-5">
-          <Ring value={today / s.goal} size={84} stroke={9} color="var(--gold)">
+      <Card className="gap-5 overflow-hidden border-0 bg-primary p-4 text-primary-foreground sm:p-6">
+        <div className="flex items-center gap-4 sm:gap-5">
+          <Ring value={today / s.goal} size={76} stroke={8} color="var(--gold)">
             <span className="text-center leading-none">
               <span className="block text-xl font-black">{today}</span>
               <span className="text-[11px] font-bold opacity-80">/ {s.goal} XP</span>
             </span>
           </Ring>
           <div className="min-w-0 flex-1">
-            <h1 className="text-2xl font-black leading-tight tracking-tight sm:text-3xl">
+            <h1 className="text-xl font-black leading-tight tracking-tight text-balance sm:text-3xl">
               {today >= s.goal ? 'Daily goal done. Super!' : streak ? `Keep your ${streak}-day streak going` : 'Guten Tag! Ready to learn?'}
             </h1>
             <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold opacity-90">
@@ -68,7 +68,7 @@ export default function Home() {
             <Progress value={(into / span) * 100} className="mt-3 h-2.5 bg-white/25" indicatorClassName="bg-gold" />
           </div>
         </div>
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+        <div className="hidden gap-2.5 sm:grid sm:grid-cols-3">
           <button onClick={() => go('quiz/mix')} className="chunky press flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-left text-primary">
             <Shuffle className="size-5" /><span><b className="block">Mixed review</b><span className="text-xs font-semibold opacity-80">15 of your weakest words</span></span>
           </button>
@@ -147,6 +147,7 @@ export default function Home() {
       )}
 
       <SettingsCard />
+      <BottomBar miss={s.miss.length} />
 
       <p className="mt-8 text-center text-xs text-muted-foreground">
         Words from the official Goethe-Zertifikat A1 / Start Deutsch 1 word list. Topics, meanings and pronunciation hints added for study. Progress is saved on this device.
@@ -197,5 +198,22 @@ function SettingsCard() {
         </div>
       </Card>
     </section>
+  )
+}
+
+function BottomBar({ miss }: { miss: number }) {
+  const item = 'press flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-extrabold'
+  return (
+    <nav className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/90 px-2 pt-1.5 pb-safe backdrop-blur-md sm:hidden" aria-label="Quick practice">
+      <div className="mx-auto flex max-w-md gap-1">
+        <button className={cn(item, 'text-primary')} onClick={() => scrollTo({ top: 0, behavior: 'smooth' })}><BookOpen className="size-6" />Topics</button>
+        <button className={cn(item, 'text-foreground')} onClick={() => go('quiz/mix')}><Shuffle className="size-6" />Review</button>
+        <button className={cn(item, 'text-gold')} onClick={() => go('blitz')}><Zap className="size-6" fill="currentColor" />Blitz</button>
+        <button className={cn(item, 'relative text-foreground disabled:opacity-40')} disabled={!miss} onClick={() => go('quiz/miss')}>
+          <Target className="size-6" />Mistakes
+          {miss > 0 && <span className="absolute right-[22%] top-1 min-w-5 rounded-full bg-die px-1 text-center text-[10px] leading-5 text-white">{miss}</span>}
+        </button>
+      </div>
+    </nav>
   )
 }

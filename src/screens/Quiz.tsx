@@ -4,7 +4,7 @@ import { ArrowRight, Flame, Heart, Home, RotateCcw, Turtle, Volume2, X, Zap } fr
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Progress } from '@/components/ui/progress'
-import { DeWord, Ipa, SpeakButton, Stars } from '@/components/bits'
+import { DeWord, Ipa, SpeakButton, Star } from '@/components/bits'
 import { buildQuiz, type Question } from '@/lib/quiz'
 import { bare, normalize, type Word } from '@/lib/data'
 import { addXp, getState, grade, saveBest } from '@/lib/store'
@@ -129,7 +129,7 @@ export default function Quiz({ mode }: { mode: string }) {
 
   return (
     <Shell onClose={() => go(back)} progress={(idx / total) * 100} hearts={hearts} heartKey={shakeKey}>
-      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-4 pb-48 pt-4">
+      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-4 pb-56 pt-2 sm:pt-4">
         <div className="mb-2 flex items-center justify-between">
           <span className="text-sm font-extrabold uppercase text-muted-foreground">{PROMPT[q.kind]}</span>
           {combo >= 2 && (
@@ -181,7 +181,7 @@ function Shell({ children, onClose, progress, hearts, heartKey }: { children: Re
 }
 
 function Prompt({ q }: { q: Question }) {
-  const big = 'text-[clamp(30px,8vw,44px)] font-black leading-tight tracking-tight'
+  const big = 'text-[clamp(28px,8vw,44px)] font-black leading-tight tracking-tight break-words'
   if (q.kind === 'de2en') return (
     <div className="flex items-center gap-4 rounded-2xl border-2 bg-card p-5">
       <SpeakButton w={q.w} size="lg" />
@@ -305,7 +305,7 @@ function Results({ title, right, total, xp, combo, missed, outOfHearts, onAgain,
       <div className="mt-10 flex flex-col items-center text-center">
         <div className="flex gap-2">
           {[0, 1, 2].map((i) => (
-            <span key={i} className="pop-in" style={{ animationDelay: `${150 + i * 140}ms` }}><Stars n={i < stars ? 1 : 0} size="size-16" /></span>
+            <span key={i} className={cn("pop-in", i === 1 && "-translate-y-3")} style={{ animationDelay: `${150 + i * 140}ms` }}><Star on={i < stars} size="size-16" /></span>
           ))}
         </div>
         <h1 className="mt-5 text-4xl font-black tracking-tight">{head}</h1>

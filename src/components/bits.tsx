@@ -22,7 +22,7 @@ export function ArticleDot({ a }: { a: Word['a'] }) {
 }
 
 export function SpeakButton({ w, size = 'md', className, slowToo }: { w: Word; size?: 'sm' | 'md' | 'lg'; className?: string; slowToo?: boolean }) {
-  const dim = { sm: 'size-9', md: 'size-11', lg: 'size-16' }[size]
+  const dim = { sm: 'size-10', md: 'size-12', lg: 'size-16' }[size]
   const icon = { sm: 'size-4', md: 'size-5', lg: 'size-7' }[size]
   return (
     <span className={cn('inline-flex items-center gap-2', className)}>
@@ -52,14 +52,18 @@ export function Ipa({ w, className }: { w: Word; className?: string }) {
   return <span className={cn('ipa text-[13px] text-muted-foreground', className)}>/{w.ipa}/</span>
 }
 
+export function Star({ on, size = 'size-4' }: { on: boolean; size?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={cn(size, on ? 'fill-gold text-gold' : 'fill-muted text-muted')}>
+      <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
 export function Stars({ n, size = 'size-4' }: { n: number; size?: string }) {
   return (
     <span className="inline-flex gap-0.5" aria-label={`${n} of 3 stars`}>
-      {[0, 1, 2].map((i) => (
-        <svg key={i} viewBox="0 0 24 24" className={cn(size, i < n ? 'fill-gold text-gold' : 'fill-muted text-muted')}>
-          <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
-        </svg>
-      ))}
+      {[0, 1, 2].map((i) => <Star key={i} on={i < n} size={size} />)}
     </span>
   )
 }

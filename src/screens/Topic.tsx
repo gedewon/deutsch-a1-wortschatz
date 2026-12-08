@@ -34,8 +34,8 @@ export default function TopicScreen({ id, tab }: { id: string; tab: string }) {
         <span className="shrink-0 text-sm font-bold text-muted-foreground">{known}/{t.words.length}</span>
       </div>
 
-      <Tabs value={tab} onValueChange={(v) => location.replace(`#/t/${id}/${v}`)}>
-        <TabsList className="w-full">
+      <Tabs value={tab} onValueChange={(v) => { location.replace(`#/t/${id}/${v}`); scrollTo({ top: 0 }) }}>
+        <TabsList className="sticky top-0 z-20 w-full shadow-[0_6px_12px_-10px_rgba(0,0,0,0.25)]">
           <TabsTrigger value="words"><ListChecks /> Words</TabsTrigger>
           <TabsTrigger value="cards"><Layers /> Cards</TabsTrigger>
           <TabsTrigger value="quiz"><Trophy /> Quiz</TabsTrigger>
