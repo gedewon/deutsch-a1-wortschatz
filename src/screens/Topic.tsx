@@ -5,7 +5,7 @@ import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Progress } from '@/components/ui/progress'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { DeWord, Ipa, SpeakButton, Stars } from '@/components/bits'
+import { DeWord, IconTile, Ipa, SpeakButton, Stars } from '@/components/bits'
 import Flashcards from '@/screens/Flashcards'
 import { TOPIC_BY_ID, normalize, type Word } from '@/lib/data'
 import { isKnown, setLevel, useStore } from '@/lib/store'
@@ -23,19 +23,19 @@ export default function TopicScreen({ id, tab }: { id: string; tab: string }) {
     <div className="mx-auto max-w-3xl px-4 pb-16 pt-safe sm:px-6">
       <header className="flex items-center gap-3 py-4">
         <Button variant="ghost" size="icon-lg" aria-label="Back to all topics" onClick={() => go('')}><ArrowLeft className="size-5" /></Button>
-        <span className="grid size-12 shrink-0 place-items-center rounded-xl text-white" style={{ background: t.hue }}><Icon className="size-6" /></span>
+        <IconTile icon={Icon} hue={t.hue} />
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-2xl font-black tracking-tight">{t.name}</h1>
           <p className="truncate text-sm font-semibold text-muted-foreground">{t.sub}</p>
         </div>
       </header>
       <div className="mb-4 flex items-center gap-3">
-        <Progress value={(known / t.words.length) * 100} className="h-2.5 bg-muted" indicatorClassName="bg-das" />
+        <Progress value={(known / t.words.length) * 100} className="h-2.5 bg-white/10" indicatorClassName="bg-[var(--hue)]" style={{ ['--hue' as string]: t.hue }} />
         <span className="shrink-0 text-sm font-bold text-muted-foreground">{known}/{t.words.length}</span>
       </div>
 
       <Tabs value={tab} onValueChange={(v) => { location.replace(`#/t/${id}/${v}`); scrollTo({ top: 0 }) }}>
-        <TabsList className="sticky top-0 z-20 w-full shadow-[0_6px_12px_-10px_rgba(0,0,0,0.25)]">
+        <TabsList className="sticky top-0 z-20 w-full border border-white/10 bg-[#121217]/90 backdrop-blur-xl">
           <TabsTrigger value="words"><ListChecks /> Words</TabsTrigger>
           <TabsTrigger value="cards"><Layers /> Cards</TabsTrigger>
           <TabsTrigger value="quiz"><Trophy /> Quiz</TabsTrigger>
@@ -43,7 +43,7 @@ export default function TopicScreen({ id, tab }: { id: string; tab: string }) {
         <TabsContent value="words" className="mt-3"><WordList words={t.words} /></TabsContent>
         <TabsContent value="cards" className="mt-3"><Flashcards words={t.words} /></TabsContent>
         <TabsContent value="quiz" className="mt-3">
-          <Card className="items-center gap-4 px-6 text-center">
+          <Card className="surface items-center gap-4 rounded-3xl px-6 text-center">
             <Stars n={best} size="size-9" />
             <div>
               <h2 className="text-2xl font-black tracking-tight">{t.name} quiz</h2>
@@ -81,7 +81,7 @@ function WordList({ words }: { words: Word[] }) {
           {hide ? <EyeOff /> : <Eye />} <span className="hidden min-[420px]:inline">{hide ? 'Test mode' : 'Hide English'}</span>
         </Button>
       </div>
-      <div className="divide-y overflow-hidden rounded-xl border bg-card">
+      <div className="surface divide-y divide-white/5 overflow-hidden rounded-2xl">
         {list.map((w) => {
           const k = isKnown(lv, w.id)
           const reveal = !hide || shown.has(w.id)
@@ -104,7 +104,7 @@ function WordList({ words }: { words: Word[] }) {
                 aria-label={k ? `Unmark ${w.de}` : `Mark ${w.de} as known`}
                 aria-pressed={k}
                 onClick={(e) => { e.stopPropagation(); setLevel(w.id, k ? 0 : 5) }}
-                className={cn('press grid size-10 shrink-0 place-items-center rounded-full border-2', k ? 'border-das bg-das text-white' : 'border-border text-transparent hover:text-muted-foreground')}
+                className={cn('press grid size-10 shrink-0 place-items-center rounded-full border-2', k ? 'border-das bg-das text-black shadow-[0_0_18px_-4px_var(--das)]' : 'border-white/15 text-transparent hover:text-muted-foreground')}
               >
                 <Check className="size-5" strokeWidth={3} />
               </button>

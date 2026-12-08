@@ -10,7 +10,8 @@ A small, offline-capable PWA for learning every word of the **Goethe-Zertifikat 
 - Swipeable flashcards (right = I know it, left = repeat)
 - A quiz for every topic: meaning, reverse, listening, article and spelling questions, with hearts, combos, XP and stars
 - **der · die · das Blitz** – 60-second article game, **Mixed review** and **Fix my mistakes**
-- Daily XP goal, streak and levels; progress stays on your device
+- Daily XP goal, streak, levels, 15 achievements, word of the day and celebrations; progress stays on your device
+- Premium black theme with colour-coded articles and topics
 - Installable (Add to Home Screen) and works offline
 
 ## Tech

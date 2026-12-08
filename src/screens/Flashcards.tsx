@@ -4,7 +4,7 @@ import { Check, RotateCcw, Shuffle, Undo2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { DeWord, Ipa, SpeakButton } from '@/components/bits'
 import type { Word } from '@/lib/data'
-import { addXp, getState, grade, isKnown, useStore } from '@/lib/store'
+import { addXp, getState, grade, isKnown, recordCard, useStore } from '@/lib/store'
 import { speak } from '@/lib/speech'
 import { sfx } from '@/lib/sfx'
 import { shuffle } from '@/lib/utils'
@@ -31,6 +31,7 @@ export default function Flashcards({ words }: { words: Word[] }) {
   const answer = (got: boolean) => {
     if (!w) return
     grade(w.id, got)
+    recordCard()
     if (got) { addXp(2); sfx.correct() } else sfx.tap()
     setDir(got ? 1 : -1)
     setScore((s) => ({ got: s.got + (got ? 1 : 0), again: s.again + (got ? 0 : 1) }))
@@ -40,7 +41,7 @@ export default function Flashcards({ words }: { words: Word[] }) {
 
   if (!w) {
     return (
-      <div className="pop-in grid place-items-center gap-4 rounded-xl border bg-card p-8 text-center">
+      <div className="surface pop-in grid place-items-center gap-4 rounded-3xl p-8 text-center">
         <div className="text-5xl font-black text-das">{score.got}<span className="text-muted-foreground">/{deck.length}</span></div>
         <p className="text-lg font-bold">Deck finished! You knew {score.got} and will repeat {score.again}.</p>
         <div className="flex flex-wrap justify-center gap-2">
@@ -63,8 +64,8 @@ export default function Flashcards({ words }: { words: Word[] }) {
         </AnimatePresence>
       </div>
       <div className="grid grid-cols-2 gap-3">
-        <Button size="lg" variant="outline" className="chunky h-14 text-die" onClick={() => answer(false)}><Undo2 /> Not yet</Button>
-        <Button size="lg" className="chunky h-14 bg-das text-white hover:bg-das/90" onClick={() => answer(true)}><Check /> I know it</Button>
+        <Button size="lg" className="chunky h-14 bg-white/10 text-die hover:bg-white/15" onClick={() => answer(false)}><Undo2 /> Not yet</Button>
+        <Button size="lg" className="chunky h-14 bg-das text-black hover:bg-das/90" onClick={() => answer(true)}><Check /> I know it</Button>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
         <span>Tap to turn · swipe right if you know it, left to repeat</span>
@@ -132,7 +133,7 @@ function SwipeCard({ w, flip, onFlip, onAnswer, dir }: { w: Word; flip: boolean;
 function Face({ children, back }: { children: React.ReactNode; back?: boolean }) {
   return (
     <div
-      className="absolute inset-0 flex flex-col items-center justify-center gap-4 rounded-2xl border-2 bg-card p-6 text-center shadow-[0_10px_30px_-18px_rgba(0,0,0,0.35)] [backface-visibility:hidden]"
+      className="absolute inset-0 flex flex-col items-center justify-center gap-4 rounded-3xl border border-white/10 bg-[radial-gradient(120%_80%_at_50%_0%,#1c1c26,#0e0e12)] p-6 text-center shadow-[0_24px_50px_-24px_rgba(0,0,0,0.9)] [backface-visibility:hidden]"
       style={back ? { transform: 'rotateY(180deg)' } : undefined}
     >
       {children}

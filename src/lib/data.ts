@@ -19,14 +19,14 @@ export type Word = {
 export type Topic = { id: string; name: string; sub: string; icon: LucideIcon; hue: string; words: Word[] }
 
 const ICONS: Record<string, [LucideIcon, string]> = {
-  about: [IdCard, '#2563eb'], family: [Users, '#db2777'], body: [HeartPulse, '#e11d48'], home: [House, '#d97706'],
-  food: [UtensilsCrossed, '#ea580c'], shop: [ShoppingBag, '#9333ea'], travel: [TrainFront, '#0891b2'],
-  town: [MapPin, '#dc2626'], services: [Mail, '#4f46e5'], work: [Briefcase, '#475569'], school: [GraduationCap, '#0d9488'],
-  free: [Bike, '#16a34a'], nature: [CloudSun, '#0284c7'], greet: [Hand, '#f59e0b'], time: [Clock, '#7c3aed'],
-  verbs: [Zap, '#e11d48'], modal: [Layers, '#2563eb'], adj: [Sparkles, '#c026d3'], pron: [UserRound, '#0891b2'],
-  q: [CircleHelp, '#ea580c'], prep: [ArrowLeftRight, '#16a34a'], link: [Link2, '#64748b'],
-  numbers: [Hash, '#2563eb'], clock: [AlarmClock, '#dc2626'], days: [CalendarDays, '#0d9488'],
-  months: [CalendarRange, '#d97706'], measure: [Ruler, '#475569'], countries: [Globe, '#0284c7'], colours: [Palette, '#db2777'],
+  about: [IdCard, '#5b8cff'], family: [Users, '#ff5fa2'], body: [HeartPulse, '#ff5577'], home: [House, '#ffb020'],
+  food: [UtensilsCrossed, '#ff7a1a'], shop: [ShoppingBag, '#b57bff'], travel: [TrainFront, '#2fd3f5'],
+  town: [MapPin, '#ff5a4f'], services: [Mail, '#7c8cff'], work: [Briefcase, '#94a3c8'], school: [GraduationCap, '#2ee5c4'],
+  free: [Bike, '#2ee59d'], nature: [CloudSun, '#38bdf8'], greet: [Hand, '#ffc53d'], time: [Clock, '#9b7bff'],
+  verbs: [Zap, '#ff5577'], modal: [Layers, '#5b8cff'], adj: [Sparkles, '#e879f9'], pron: [UserRound, '#2fd3f5'],
+  q: [CircleHelp, '#ff9f1a'], prep: [ArrowLeftRight, '#2ee59d'], link: [Link2, '#a3acc2'],
+  numbers: [Hash, '#5b8cff'], clock: [AlarmClock, '#ff5577'], days: [CalendarDays, '#2ee5c4'],
+  months: [CalendarRange, '#ffb020'], measure: [Ruler, '#a3acc2'], countries: [Globe, '#38bdf8'], colours: [Palette, '#ff5fa2'],
 }
 
 const data = raw as { topics: { id: string; name: string; sub: string }[]; words: Word[] }
@@ -63,4 +63,13 @@ export function normalize(s: string) {
     .replace(/[^a-z0-9 ]/g, '')
     .replace(/\s+/g, ' ')
     .trim()
+}
+
+/** the same word for everyone on a given day */
+export function wordOfDay(d = new Date()) {
+  const k = d.getFullYear() * 1000 + Math.floor((d.getTime() - new Date(d.getFullYear(), 0, 0).getTime()) / 864e5)
+  let h = k
+  h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16
+  const pool = WORDS.filter((w) => w.t !== 'numbers' && w.t !== 'clock' && w.t !== 'pron' && w.t !== 'link')
+  return pool[Math.abs(h) % pool.length]
 }
